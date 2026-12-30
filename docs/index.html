@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://binaries.webex.com; connect-src https://automatio.ai https://*.webex.com https://*.wbx2.com; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Automatio</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://binaries.webex.com/static-content-pipeline/webex-embedded-app/v1/webex-embedded-app-sdk.js" defer></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+<h1>Automatio</h1>
+
+<section id="connect" hidden>
+  <p>Ask an AI agent to research a question or do a job while you meet.</p>
+  <p>Paste your Automatio API key. You can make one at <a href="https://automatio.ai/integrations?tab=api-keys" target="_blank" rel="noopener">automatio.ai, API keys</a>.</p>
+  <form id="connect-form">
+    <label for="key">API key</label>
+    <input id="key" type="password" autocomplete="off" required>
+    <button type="submit">Connect</button>
+  </form>
+  <p class="note">The key is kept in this app's storage on this device. It is sent only to automatio.ai.</p>
+</section>
+
+<section id="ask" hidden>
+  <form id="ask-form">
+    <label for="goal">What should the agent do?</label>
+    <textarea id="goal" rows="4" required maxlength="8000"></textarea>
+    <label class="check" id="follow-row" hidden><input type="checkbox" id="follow" checked> Continue the last conversation</label>
+    <button type="submit" id="run">Run</button>
+  </form>
+  <button type="button" id="stop-waiting" class="plain" hidden>Stop waiting</button>
+  <button type="button" id="disconnect" class="plain">Disconnect</button>
+</section>
+
+<p id="state" role="status" aria-live="polite"></p>
+
+<section id="answer" hidden>
+  <h2>Answer</h2>
+  <pre id="answer-text" tabindex="0"></pre>
+  <button type="button" id="copy">Copy</button>
+</section>
+
+<footer><a href="https://automatio.ai/privacy" target="_blank" rel="noopener">Privacy</a> <a href="https://automatio.ai/terms-of-service" target="_blank" rel="noopener">Terms</a> <a href="mailto:support@automatio.ai">Support</a></footer>
+</main>
+</body>
+</html>
